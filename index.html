@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>30-Day Creative Detox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#000;
+  --surface:#0a0a0a;
+  --surface2:#111;
+  --white:#fff;
+  --white-dim:#888;
+  --white-muted:#444;
+  --orange:#C67B2E;
+  --orange-dim:#7a4c1a;
+  --border:#222;
+  --border-bright:#333;
+}
+html{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+body{max-width:760px;margin:0 auto;padding:0 0 5rem}
+
+/* HEADER */
+.site-header{display:flex;align-items:stretch;justify-content:space-between;border-bottom:1px solid var(--border-bright);margin-bottom:0}
+.logo-block{padding:1.25rem 1.25rem;border-right:1px solid var(--border-bright)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:4px;color:var(--white);line-height:1;text-transform:uppercase}
+.logo-sub{font-size:10px;letter-spacing:5px;color:var(--white-dim);margin-top:3px;text-transform:uppercase}
+.day-block{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:1.25rem 1.25rem;gap:0}
+.day-num{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--orange);line-height:1}
+.day-label{font-size:9px;letter-spacing:5px;color:var(--white-dim);text-transform:uppercase}
+
+/* FILM STRIP */
+.film-strip{display:flex;gap:0;border-bottom:1px solid var(--border-bright);overflow-x:auto;scrollbar-width:none}
+.film-strip::-webkit-scrollbar{display:none}
+.film-hole{min-width:calc(100%/15);height:36px;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:1px;color:var(--white-muted);flex-shrink:0;transition:background .15s,color .15s}
+.film-hole.active{background:var(--orange);color:var(--white)}
+.film-hole.done{background:var(--surface2);color:var(--orange-dim)}
+
+/* TABS */
+.tab-nav{display:flex;border-bottom:1px solid var(--border-bright);margin-bottom:0}
+.tab-btn{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:4px;padding:14px 20px;border:none;border-right:1px solid var(--border);background:transparent;color:var(--white-dim);cursor:pointer;text-transform:uppercase;transition:color .15s,background .15s}
+.tab-btn:last-child{border-right:none}
+.tab-btn.active{color:var(--white);background:var(--surface2)}
+.tab-btn:hover:not(.active){color:var(--white)}
+.tab-panel{display:none;padding:0}
+.tab-panel.active{display:block}
+
+/* SECTION LABEL */
+.section-label{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:5px;color:var(--white-dim);text-transform:uppercase;padding:1rem 1.25rem .5rem;border-bottom:1px solid var(--border)}
+
+/* RULES GRID */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border-bright)}
+.rule-card{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-right:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .12s;background:var(--bg)}
+.rules-grid .rule-card:nth-child(even){border-right:none}
+.rule-card:hover{background:var(--surface2)}
+.rule-card.checked{background:var(--surface2)}
+.rule-card.checked .rule-text{color:var(--white)}
+.rule-card.checked .rule-mark{opacity:1;color:var(--orange)}
+.rule-text{font-size:12px;letter-spacing:1px;color:var(--white-dim);text-transform:uppercase;line-height:1.4;flex:1}
+.rule-mark{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--white-muted);opacity:0;transition:opacity .15s;margin-left:10px;flex-shrink:0}
+.rule-card.checked .rule-mark{opacity:1}
+
+/* LIFTS */
+.lift-row{display:flex;border-bottom:1px solid var(--border-bright)}
+.lift-pill{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;padding:12px 20px;border:none;border-right:1px solid var(--border);color:var(--white-dim);background:transparent;cursor:pointer;text-transform:uppercase;transition:all .12s;flex:1}
+.lift-pill:last-child{border-right:none}
+.lift-pill:hover{background:var(--surface2);color:var(--white)}
+.lift-pill.done{background:var(--orange);color:var(--white)}
+
+/* CHALLENGE CARD */
+.challenge-outer{border-bottom:1px solid var(--border-bright)}
+.challenge-type-row{display:flex;align-items:center;justify-content:space-between;padding:12px 1.25rem;border-bottom:1px solid var(--border)}
+.challenge-badge{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:5px;text-transform:uppercase}
+.badge-video{color:var(--white)}
+.badge-music{color:var(--orange)}
+.challenge-day-label{font-size:10px;letter-spacing:4px;color:var(--white-muted);text-transform:uppercase}
+.challenge-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,6vw,44px);letter-spacing:1px;color:var(--white);line-height:1.05;padding:1.25rem 1.25rem .75rem;text-transform:uppercase}
+.challenge-body{font-size:13px;color:var(--white-dim);line-height:1.75;padding:0 1.25rem 1rem}
+.challenge-constraint{font-size:12px;letter-spacing:1px;color:var(--orange);border-left:2px solid var(--orange);padding:.75rem 1.25rem .75rem 1rem;margin:0 1.25rem 1rem;line-height:1.6;text-transform:uppercase}
+.challenge-actions{display:flex;border-top:1px solid var(--border)}
+.btn{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;padding:14px 20px;border:none;border-right:1px solid var(--border);color:var(--white-dim);background:transparent;cursor:pointer;text-transform:uppercase;transition:all .12s;flex:1}
+.btn:last-child{border-right:none}
+.btn:hover{background:var(--surface2);color:var(--white)}
+.btn-primary{background:var(--orange);color:var(--white)}
+.btn-primary:hover{background:#a8661f;color:var(--white)}
+.btn-done{background:var(--surface2);color:var(--orange);cursor:default}
+
+/* NOTES */
+.notes-outer{border-bottom:1px solid var(--border-bright)}
+.notes-label{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:5px;color:var(--white-dim);text-transform:uppercase;padding:1rem 1.25rem .5rem;border-bottom:1px solid var(--border);display:block}
+.notes-input{width:100%;background:transparent;border:none;padding:1rem 1.25rem;font-family:'Inter',sans-serif;font-size:14px;color:var(--white);line-height:1.7;resize:none;min-height:100px}
+.notes-input:focus{outline:none}
+.notes-input::placeholder{color:var(--white-muted)}
+.notes-save-row{display:flex;border-top:1px solid var(--border)}
+
+/* HISTORY */
+.history-item{display:grid;grid-template-columns:64px 1fr;border-bottom:1px solid var(--border);transition:background .12s}
+.history-item:hover{background:var(--surface2)}
+.h-left{padding:14px 12px;border-right:1px solid var(--border);text-align:center}
+.h-day{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--orange);line-height:1}
+.h-day-label{font-size:9px;letter-spacing:3px;color:var(--white-muted);text-transform:uppercase}
+.h-right{padding:14px 16px}
+.h-title{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2px;color:var(--white);text-transform:uppercase}
+.h-note{font-size:13px;color:var(--white-dim);margin-top:6px;line-height:1.5}
+.h-badges{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.h-badge{font-family:'Bebas Neue',sans-serif;font-size:9px;letter-spacing:2px;padding:3px 8px;background:transparent;color:var(--white-muted);border:1px solid var(--white-muted);text-transform:uppercase}
+.h-badge.complete{border-color:var(--orange);color:var(--orange)}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border-bright)}
+.stat-box{padding:1.5rem 1.25rem;border-right:1px solid var(--border);text-align:left}
+.stat-box:last-child{border-right:none}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--white);line-height:1}
+.stat-lbl{font-size:9px;letter-spacing:4px;color:var(--white-dim);text-transform:uppercase;margin-top:4px}
+.stats-breakdown{border-bottom:1px solid var(--border-bright)}
+.breakdown-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border)}
+.breakdown-cell{padding:1.25rem;border-right:1px solid var(--border)}
+.breakdown-cell:last-child{border-right:none}
+.breakdown-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--orange);line-height:1}
+.breakdown-lbl{font-size:9px;letter-spacing:3px;color:var(--white-dim);text-transform:uppercase;margin-top:4px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;z-index:100;padding:1.5rem}
+.modal{background:var(--bg);border:1px solid var(--border-bright);max-width:420px;width:100%}
+.modal-header{border-bottom:1px solid var(--border);padding:1.5rem}
+.modal h2{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:4px;color:var(--white);text-transform:uppercase;line-height:1}
+.modal-sub{font-size:11px;letter-spacing:3px;color:var(--white-dim);text-transform:uppercase;margin-top:6px}
+.modal-body{padding:1.5rem}
+.modal label{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:4px;color:var(--white-dim);text-transform:uppercase;display:block;margin-bottom:.5rem}
+.modal input[type=date]{width:100%;background:var(--surface2);border:1px solid var(--border-bright);padding:12px 14px;font-family:'Inter',sans-serif;font-size:14px;color:var(--white);margin-bottom:1.25rem;color-scheme:dark}
+.modal input[type=date]:focus{outline:none;border-color:var(--white-dim)}
+.modal .btn-primary{width:100%;display:block;font-size:15px;padding:16px;letter-spacing:4px;text-align:center}
+
+/* EMPTY STATE */
+.empty{padding:2rem 1.25rem;font-size:11px;letter-spacing:3px;color:var(--white-muted);text-transform:uppercase}
+
+/* MOBILE */
+@media(max-width:520px){
+  .rules-grid{grid-template-columns:1fr}
+  .rules-grid .rule-card{border-right:none}
+  .day-num{font-size:42px}
+  .stat-num{font-size:36px}
+  .stats-row{grid-template-columns:repeat(3,1fr)}
+  .lift-pill{padding:12px 8px;font-size:11px;letter-spacing:2px}
+  .tab-btn{padding:12px 14px;font-size:12px;letter-spacing:3px}
+  .challenge-constraint{margin:0 .75rem 1rem;padding:.6rem .75rem .6rem .75rem}
+  .challenge-title{padding:1rem .75rem .6rem}
+  .challenge-body{padding:0 .75rem .75rem}
+}
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Creative Detox</h2>
+      <div class="modal-sub">30 days &mdash; no excuses</div>
+    </div>
+    <div class="modal-body">
+      <label for="start-date">Challenge Start Date</label>
+      <input type="date" id="start-date"/>
+      <button class="btn btn-primary" onclick="startChallenge()">Begin the Challenge &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo-block">
+    <div class="logo">Creative Detox</div>
+    <div class="logo-sub">Sam Killian &mdash; 2026</div>
+  </div>
+  <div class="day-block">
+    <div class="day-num" id="day-num">&mdash;</div>
+    <div class="day-label">of 30 days</div>
+  </div>
+</header>
+
+<!-- FILM STRIP PROGRESS -->
+<div class="film-strip" id="film-strip"></div>
+
+<!-- TABS -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('today',this)">Today</button>
+  <button class="tab-btn" onclick="switchTab('history',this)">Journal</button>
+  <button class="tab-btn" onclick="switchTab('stats',this)">Stats</button>
+</nav>
+
+<!-- TODAY TAB -->
+<div class="tab-panel active" id="tab-today">
+  <div class="section-label">Daily Non-Negotiables</div>
+  <div class="rules-grid" id="rules-grid"></div>
+
+  <div class="section-label" style="margin-top:0">Weekly Lifts</div>
+  <div class="lift-row" id="lift-row"></div>
+
+  <div class="section-label" style="margin-top:0">30-Min Creative Challenge</div>
+  <div class="challenge-outer">
+    <div class="challenge-type-row">
+      <span class="challenge-badge" id="challenge-badge"></span>
+      <span class="challenge-day-label" id="challenge-day-label"></span>
+    </div>
+    <div class="challenge-title" id="challenge-title">Loading...</div>
+    <div class="challenge-body" id="challenge-body"></div>
+    <div class="challenge-constraint" id="challenge-constraint"></div>
+    <div class="challenge-actions">
+      <button class="btn" onclick="rerollChallenge()">Different Prompt</button>
+      <button class="btn btn-primary" onclick="markChallengeDone()" id="done-btn">Mark Complete &rarr;</button>
+    </div>
+  </div>
+
+  <div class="notes-outer">
+    <span class="notes-label">Director's Notes &mdash; Day <span id="notes-day-label">&mdash;</span></span>
+    <textarea class="notes-input" id="day-notes" placeholder="What did you make? How did it feel? Ideas for tomorrow..." rows="4"></textarea>
+    <div class="notes-save-row">
+      <button class="btn btn-primary" onclick="saveNotes()" style="flex:1">Save Notes</button>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY TAB -->
+<div class="tab-panel" id="tab-history">
+  <div id="history-list"></div>
+</div>
+
+<!-- STATS TAB -->
+<div class="tab-panel" id="tab-stats">
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num" id="s-days">0</div><div class="stat-lbl">Days In</div></div>
+    <div class="stat-box"><div class="stat-num" id="s-streak">0</div><div class="stat-lbl">Day Streak</div></div>
+    <div class="stat-box"><div class="stat-num" id="s-creative">0</div><div class="stat-lbl">Challenges Done</div></div>
+  </div>
+  <div class="stats-breakdown">
+    <div class="section-label">Creative Breakdown</div>
+    <div class="breakdown-row" id="stats-breakdown"></div>
+  </div>
+</div>
+
+<script>
+const DAILY_RULES = [
+  {id:'run', text:'Run every day'},
+  {id:'pushups', text:'50 pushups'},
+  {id:'no_alcohol', text:'No alcohol'},
+  {id:'phone_rule', text:'Phone: comms, Strava & Sudoku only'},
+  {id:'no_podcasts', text:'No podcasts'},
+  {id:'no_youtube', text:'No YouTube'},
+];
+const LIFT_DAYS = ['Push','Pull','Legs','Aesthetic'];
+
+const VIDEO_CHALLENGES = [
+  {title:"The Golden Hour Sequence",body:"Shoot a 60–90 second film using only available light in the last 30 minutes of sunlight. No artificial lighting. Follow one subject — yourself, Miranda, or an object — as the light shifts.",constraint:"CONSTRAINT: Every shot must be handheld, slightly underexposed. Grade it warm and low-contrast. Think Terrence Malick, not TikTok."},
+  {title:"One Room, One Story",body:"Pick a single room in your home. Tell a story about the people who live there without showing any faces. Props, hands, light through windows, objects with history.",constraint:"CONSTRAINT: No cuts longer than 3 seconds. Build tension through rhythm. Score it with a music bed from a previous challenge."},
+  {title:"The Ordinary Made Cinematic",body:"Film your morning routine — coffee, getting ready, the first hour. Make it feel like the opening scene of an A24 film. The mundane is the subject.",constraint:"CONSTRAINT: Shoot everything at 1.5x speed and slow it in post. Use a vintage lens or vignette filter. No dialogue, no titles."},
+  {title:"Nashville in Super 8 Style",body:"Head outside for 30 minutes. Shoot the city, a neighborhood, a street — as if you're a 1970s filmmaker discovering this place for the first time.",constraint:"CONSTRAINT: Add a film grain overlay and shoot at 24fps with slight flicker. Color grade to faded Kodachrome. Music bed required."},
+  {title:"The Wes Anderson Frame",body:"Create 5–8 shots that live inside a perfect Wes Anderson composition — symmetrical, centered, deadpan. Build them into a 30-second sequence.",constraint:"CONSTRAINT: Pastel or muted palette only. Every shot must be perfectly level. No handheld. Title cards welcome."},
+  {title:"Family Archive",body:"Look through old photos or memories. Recreate 3 of them as living, moving images today. Then edit them together — past and present, side by side.",constraint:"CONSTRAINT: Match the aspect ratio of the original photos. Use a slow dissolve between versions. Score with something nostalgic and piano-driven."},
+  {title:"Rain or Shine",body:"Let today's weather be the director. Go outside and document what the atmosphere is doing — clouds, light shafts, puddles, wind. Build a 60-second atmospheric film.",constraint:"CONSTRAINT: Shoot in log profile if available. No color grade allowed — the world provides the palette. Add only a music bed."},
+  {title:"Casey Neistat's B-Roll School",body:"Spend 30 minutes shooting nothing but supporting footage — no story, no narrative. Fill a timeline with beautiful, varied, well-composed B-roll of your life right now.",constraint:"CONSTRAINT: Minimum 20 distinct shots. At least 5 must be macro. At least 3 must involve movement — slider, orbit, or follow. No dialogue."},
+  {title:"Silent Film",body:"Tell a complete story — beginning, middle, end — with zero spoken words and no text on screen. Emotion, body language, and visual rhythm carry everything.",constraint:"CONSTRAINT: 90 seconds max. Music bed is the only audio. Score it before editing — let the music drive the cut."},
+  {title:"The Portrait Film",body:"Film one person for 30 minutes. Not an interview — just observe. Capture them doing something they love or something ordinary. Edit it down to 2 minutes.",constraint:"CONSTRAINT: You can only use 3 camera positions the entire film. Commit to them and let time pass in each one."},
+  {title:"A Letter to the Future",body:"Make a short film addressed directly to your future children. Show them what your life looks like right now — your home, your neighborhood, the small daily things they'll never know otherwise.",constraint:"CONSTRAINT: No narration yet. Just visuals and music. You can add voiceover later when the words feel right."},
+  {title:"Negative Space",body:"Build a sequence where what's NOT shown is the subject. Empty chairs, open doors, an unlit room, a quiet street. What does absence look like on film?",constraint:"CONSTRAINT: No faces, no people on screen. At least one shot must be a full 10-second static hold. Score with something sparse and ambient."},
+  {title:"The Drive Film",body:"Mount your camera and drive somewhere. Capture the journey as cinema — dashcam, window shots, hands on the wheel, whatever you see outside. Edit the drive into something poetic.",constraint:"CONSTRAINT: Real-time speed only — no speed ramps. The rhythm comes from editing, not manipulation. Music bed from your archive."},
+  {title:"Texture Study",body:"Spend the session shooting nothing but surfaces — wood grain, concrete, fabric, glass, water, skin. Build a 45-second texture montage.",constraint:"CONSTRAINT: All shots within 12 inches of the subject. Rack focus through each. Grade to monochrome, then push back 20% color."},
+  {title:"The Ritual",body:"Document a personal ritual or habit as if it's a sacred act. Could be your workout, your coffee, your walk. Shoot with reverence and intentionality.",constraint:"CONSTRAINT: Use only natural sound in the edit — no added music. Let the ambient world score the film."},
+];
+
+const MUSIC_CHALLENGES = [
+  {title:"Drone and Memory",body:"Build a music bed using only sustained tones and long reverb tails. The goal: a sound that feels like a half-remembered dream. No rhythm, no percussion.",constraint:"CONSTRAINT: Use only synthesizer pads or bowed strings (real or sampled). Key of D minor. Under 2.5 minutes."},
+  {title:"The Super 8 Theme",body:"Write a recurring theme that could play over a vintage home-movie montage. It should feel warm, slightly imperfect, and nostalgic — like finding footage in an attic.",constraint:"CONSTRAINT: Piano or acoustic guitar as the lead instrument. Add subtle vinyl crackle or tape hiss underneath. Major key only."},
+  {title:"Tension Without Resolution",body:"Create a 90-second ambient piece that builds but never resolves. The listener should feel like something is about to happen — and it never does.",constraint:"CONSTRAINT: No chord changes allowed. Oscillate around a single root note. Use only effects (delay, reverb, filter) to create movement."},
+  {title:"The Nashville Ambient",body:"Make something that sounds like Nashville at 3am. Quiet, a little lonely, a little warm. Think late-night bar, empty streets, neon on wet pavement.",constraint:"CONSTRAINT: One acoustic element (guitar, piano, or pedal steel) layered over a slow, textural electronic bed. 100 BPM or below."},
+  {title:"Score a Memory",body:"Think of a specific visual memory — a moment, a place, a person. Write a music bed that scores that memory without explaining it. Let the music hold the feeling.",constraint:"CONSTRAINT: Under 90 seconds. Three instruments maximum. No drums. Record at least one element live, even if just a single note."},
+  {title:"The Wes Anderson Waltz",body:"Write something in 3/4 time that could fit a Wes Anderson scene — playful but melancholic, precise but warm. Think Alexandre Desplat meets vintage Europe.",constraint:"CONSTRAINT: Use pizzicato strings or a music box tone as the foundation. Ukulele or glockenspiel welcome. Keep it under 2 minutes."},
+  {title:"Water Music",body:"Build a bed inspired entirely by water — rain, rivers, ocean, still ponds. The texture, rhythm, and mood should feel aquatic even without water sounds.",constraint:"CONSTRAINT: No percussion instruments. Use filter sweeps or tremolo to simulate movement. Cool tonal palette — avoid warmth."},
+  {title:"One Instrument Challenge",body:"Record an entire music bed using only ONE instrument — no layering other tones, but effects and processing are fair game. Show what one sound source can do.",constraint:"CONSTRAINT: Your choice of instrument, but commit to it fully. No doubling the same part an octave up — that counts as a second instrument."},
+  {title:"The Golden Hour Bed",body:"Write something that sounds exactly like light turning gold in the late afternoon — warm, slow, expansive, a little sad that it won't last.",constraint:"CONSTRAINT: Analog synth or electric piano preferred. Use long attack and release times on every element. No notes shorter than a half note."},
+  {title:"Borrowed Time",body:"Sample one sound from your environment right now — footsteps, rain, a fan, your own breath — and build a music bed around it. The sample is the rhythm section.",constraint:"CONSTRAINT: The environmental sample must be audible in the final mix. Build everything else around its timing and texture."},
+  {title:"The Minor Lullaby",body:"Write something in a minor key that still feels comforting — dark but safe, like a lullaby for adults who've been through things.",constraint:"CONSTRAINT: Tempo under 70 BPM. Piano or acoustic guitar as lead. Add a second element only after the melody is fully written."},
+  {title:"Cinematic Build",body:"Start with complete silence and build to something overwhelming over 2 minutes. Every 30 seconds a new element enters. The ending should feel earned.",constraint:"CONSTRAINT: Map it out before you record — 4 stages, 4 elements. The build is structural, not improvisational. Stick to your plan."},
+  {title:"The Road Score",body:"Write music for the feeling of long-distance driving at night — headlights, highway lines, the world asleep around you. Motion and isolation.",constraint:"CONSTRAINT: Synth bass or low-end pad as the foundation — it should pulse, not thump. Keep the high end sparse. 90–110 BPM."},
+  {title:"Restraint Study",body:"Write a music bed using as few notes as possible. Every note must earn its place. If you can remove it without losing meaning, remove it.",constraint:"CONSTRAINT: Maximum 4 notes per instrument per bar. Leave space. Silence is part of the composition. No fills, no runs, no decoration."},
+  {title:"The Home Theme",body:"Write a recurring theme that will become the signature sound for your family films. This one matters — it should feel like coming home every time it plays.",constraint:"CONSTRAINT: No electronic elements. Acoustic only. Keep it simple enough that someone could hum it. This is the one you'll return to."},
+];
+
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+let state=load('detox_state',{startDate:null,days:{}});
+
+function today(){
+  if(!state.startDate) return 1;
+  const start=new Date(state.startDate);start.setHours(0,0,0,0);
+  const now=new Date();now.setHours(0,0,0,0);
+  return Math.min(Math.max(Math.floor((now-start)/86400000)+1,1),30);
+}
+function getDay(n){
+  if(!state.days[n]) state.days[n]={rules:{},lifts:[],challengeDone:false,notes:'',challengeIdx:null,rerolls:0};
+  return state.days[n];
+}
+function saveState(){save('detox_state',state)}
+
+function getChallengeForDay(n){
+  const d=getDay(n);
+  const isVideo=n%2===1;
+  const pool=isVideo?VIDEO_CHALLENGES:MUSIC_CHALLENGES;
+  if(d.challengeIdx===null){d.challengeIdx=(n*7+(d.rerolls||0))%pool.length;saveState();}
+  return{type:isVideo?'video':'music',...pool[d.challengeIdx%pool.length]};
+}
+
+function renderAll(){
+  const day=today();
+  document.getElementById('day-num').textContent=day;
+  document.getElementById('notes-day-label').textContent=day;
+  renderFilmStrip(day);
+  renderRules(day);
+  renderLifts(day);
+  renderChallenge(day);
+  renderNotes(day);
+}
+
+function renderFilmStrip(day){
+  const strip=document.getElementById('film-strip');
+  strip.innerHTML='';
+  for(let i=1;i<=30;i++){
+    const el=document.createElement('div');
+    el.className='film-hole';
+    el.textContent=i;
+    if(i<day) el.classList.add('done');
+    if(i===day) el.classList.add('active');
+    strip.appendChild(el);
+  }
+  // scroll active into view on mobile
+  const active=strip.querySelector('.active');
+  if(active) active.scrollIntoView({block:'nearest',inline:'center'});
+}
+
+function renderRules(day){
+  const d=getDay(day);
+  document.getElementById('rules-grid').innerHTML=DAILY_RULES.map(r=>`
+    <div class="rule-card ${d.rules[r.id]?'checked':''}" onclick="toggleRule(${day},'${r.id}')">
+      <span class="rule-text">${r.text}</span>
+      <span class="rule-mark">&#10003;</span>
+    </div>`).join('');
+}
+
+function renderLifts(day){
+  const d=getDay(day);
+  document.getElementById('lift-row').innerHTML=LIFT_DAYS.map(l=>`
+    <button class="lift-pill ${d.lifts.includes(l)?'done':''}" onclick="toggleLift(${day},'${l}')">${l}</button>`).join('');
+}
+
+function renderChallenge(day){
+  const c=getChallengeForDay(day);
+  const d=getDay(day);
+  document.getElementById('challenge-badge').textContent=c.type==='video'?'Video Challenge':'Music Challenge';
+  document.getElementById('challenge-badge').className='challenge-badge '+(c.type==='video'?'badge-video':'badge-music');
+  document.getElementById('challenge-day-label').textContent='Day '+day+' of 30';
+  document.getElementById('challenge-title').textContent=c.title;
+  document.getElementById('challenge-body').textContent=c.body;
+  document.getElementById('challenge-constraint').textContent=c.constraint;
+  const btn=document.getElementById('done-btn');
+  if(d.challengeDone){btn.textContent='Complete';btn.className='btn btn-done';btn.disabled=true;}
+  else{btn.textContent='Mark Complete \u2192';btn.className='btn btn-primary';btn.disabled=false;}
+}
+
+function renderNotes(day){
+  document.getElementById('day-notes').value=getDay(day).notes||'';
+}
+
+function toggleRule(day,id){const d=getDay(day);d.rules[id]=!d.rules[id];saveState();renderRules(day);}
+function toggleLift(day,name){const d=getDay(day);const i=d.lifts.indexOf(name);if(i>-1)d.lifts.splice(i,1);else d.lifts.push(name);saveState();renderLifts(day);}
+function markChallengeDone(){const day=today();getDay(day).challengeDone=true;saveState();renderChallenge(day);}
+function rerollChallenge(){const day=today();const d=getDay(day);d.rerolls=(d.rerolls||0)+1;d.challengeIdx=null;saveState();renderChallenge(day);}
+function saveNotes(){
+  const day=today();getDay(day).notes=document.getElementById('day-notes').value;saveState();
+  const btn=event.target;const orig=btn.textContent;btn.textContent='Saved';
+  setTimeout(()=>{btn.textContent=orig;},1500);
+}
+
+function switchTab(name,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');btn.classList.add('active');
+  if(name==='history') renderHistory();
+  if(name==='stats') renderStats();
+}
+
+function renderHistory(){
+  const list=document.getElementById('history-list');
+  const entries=[];
+  for(let i=1;i<=30;i++){if(state.days[i]) entries.push({day:i,...state.days[i]});}
+  if(!entries.length){list.innerHTML='<div class="empty">No days logged yet.</div>';return;}
+  list.innerHTML=[...entries].reverse().map(e=>{
+    const c=getChallengeForDay(e.day);
+    const ruled=Object.values(e.rules||{}).filter(Boolean).length;
+    return`<div class="history-item">
+      <div class="h-left"><div class="h-day">${e.day}</div><div class="h-day-label">day</div></div>
+      <div class="h-right">
+        <div class="h-title">${c.title}</div>
+        ${e.notes?`<div class="h-note">${e.notes.slice(0,140)}${e.notes.length>140?'&hellip;':''}</div>`:''}
+        <div class="h-badges">
+          <span class="h-badge ${e.challengeDone?'complete':''}">${c.type.toUpperCase()} &mdash; ${e.challengeDone?'Done':'Not done'}</span>
+          <span class="h-badge ${ruled===DAILY_RULES.length?'complete':''}">${ruled}/${DAILY_RULES.length} Rules</span>
+          ${e.lifts&&e.lifts.length?`<span class="h-badge complete">${e.lifts.join(' / ')}</span>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderStats(){
+  const day=today();let streak=0,creative=0,perfectDays=0;
+  for(let i=day;i>=1;i--){
+    const d=state.days[i];if(!d) break;
+    const allRules=Object.keys(d.rules||{}).length===DAILY_RULES.length&&Object.values(d.rules||{}).every(Boolean);
+    if(d.challengeDone) creative++;
+    if(allRules&&d.challengeDone){perfectDays++;if(i===day||streak>0)streak++;}else{if(i<day)break;}
+  }
+  document.getElementById('s-days').textContent=day;
+  document.getElementById('s-streak').textContent=streak;
+  document.getElementById('s-creative').textContent=creative;
+  let vid=0,mus=0;
+  for(let i=1;i<=30;i++){const d=state.days[i];if(d&&d.challengeDone){if(i%2===1)vid++;else mus++;}}
+  document.getElementById('stats-breakdown').innerHTML=`
+    <div class="breakdown-cell"><div class="breakdown-num">${vid}</div><div class="breakdown-lbl">Video</div></div>
+    <div class="breakdown-cell"><div class="breakdown-num">${mus}</div><div class="breakdown-lbl">Music</div></div>
+    <div class="breakdown-cell"><div class="breakdown-num">${perfectDays}</div><div class="breakdown-lbl">Perfect Days</div></div>`;
+}
+
+function startChallenge(){
+  const d=document.getElementById('start-date').value;
+  if(!d){alert('Pick a start date.');return;}
+  state.startDate=d;saveState();
+  document.getElementById('modal').style.display='none';renderAll();
+}
+
+function init(){
+  const now=new Date();
+  const pad=n=>String(n).padStart(2,'0');
+  document.getElementById('start-date').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  if(!state.startDate){document.getElementById('modal').style.display='flex';}
+  else{renderAll();}
+}
+
+init();
+</script>
+</body>
+</html>
